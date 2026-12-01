@@ -10,7 +10,7 @@ export const MENU_ITEMS: { id: Exclude<MenuType, 'HOME'>; label: string; short: 
     { id: 'SKILLS', label: 'Compétences', short: 'Compétences', description: "Tableau de synthèse de mes compétences." },
     { id: 'PROJECTS', label: 'Mes projets', short: 'Projets', description: "Projets menés chez SOREA et projets personnels." },
     { id: 'VEILLE', label: 'Veille techno', short: 'Veille', description: "Ma veille technologique : l'IA dans le jeu vidéo." },
-    { id: 'CV', label: 'Mon CV', short: 'CV', description: "Aperçu rapide, ouverture et téléchargement du CV." },
+    { id: 'CV', label: 'Mon CV', short: 'CV', description: "Mon CV à jour, à consulter ou télécharger en PDF." },
     { id: 'CONTACT', label: 'Me contacter', short: 'Contact', description: "E-mail, GitHub et LinkedIn pour discuter d'opportunités." },
 ];
 
