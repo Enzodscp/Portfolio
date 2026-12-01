@@ -7,3 +7,19 @@ body {
   padding: 0;
   background-color: #0a0a0a;
 }
+
+/* Barre de défilement discrète, dans les tons du HUD */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.4) transparent;
+}
+
+/* Entrée du panneau de contenu */
+@keyframes panelIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

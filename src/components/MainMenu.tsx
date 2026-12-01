@@ -1,75 +1,70 @@
 "use client";
 
-import { useMenu } from '@/context/MenuContext';
-import { useState } from 'react';
+import { useMenu, MENU_ITEMS } from '@/context/MenuContext';
+import { useEffect, useState } from 'react';
 
 export default function MainMenu() {
     const { setActiveMenu } = useMenu();
-    // On stocke l'index de l'élément survolé pour appliquer des effets dynamiques
-    const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+    // Élément sélectionné : piloté par la souris ET les flèches du clavier (comme dans le jeu)
+    const [selected, setSelected] = useState(0);
 
-    // Définition de tes choix de menu typés "NFSU"
-    const menuItems = [
-        { label: 'GO UNDERGROUND', action: () => setActiveMenu('PROJECTS') },
-        { label: 'CUSTOMIZE RIDE', action: () => setActiveMenu('SKILLS') },
-        { label: 'STATISTICS', action: () => setActiveMenu('SKILLS') }, // Tu pourras créer un onglet Expérience plus tard
-        { label: 'PLAY ONLINE', action: () => setActiveMenu('CONTACT') },
-    ];
+    useEffect(() => {
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                setSelected((i) => (i + 1) % MENU_ITEMS.length);
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                setSelected((i) => (i - 1 + MENU_ITEMS.length) % MENU_ITEMS.length);
+            } else if (e.key === 'Enter' && !(document.activeElement instanceof HTMLButtonElement || document.activeElement instanceof HTMLAnchorElement)) {
+                // Si un bouton/lien a le focus, on laisse le navigateur gérer son clic
+                setActiveMenu(MENU_ITEMS[selected].id);
+            }
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [selected, setActiveMenu]);
 
     return (
-        <div className="flex flex-col items-end gap-2 select-none">
-
-            {/* Petit entête de section discret style HUD de jeu */}
-            <div className="text-xs font-mono tracking-widest text-cyan-500/60 mb-4 font-bold">
-                [ SELECT MODE ] ------------------
+        <nav className="flex flex-col items-end select-none" aria-label="Menu principal">
+            <div className="mb-4 font-mono text-xs font-bold tracking-widest text-cyan-400/80">
+                [ SELECT MODE ] ──────────
             </div>
 
-            <div className="flex flex-col gap-4 w-full">
-                {menuItems.map((item, index) => {
-                    const isHovered = hoveredIndex === index;
-
+            <ul className="flex w-full flex-col gap-2">
+                {MENU_ITEMS.map((item, index) => {
+                    const isSelected = selected === index;
                     return (
-                        <button
-                            key={index}
-                            onClick={item.action}
-                            onMouseEnter={() => setHoveredIndex(index)}
-                            onMouseLeave={() => setHoveredIndex(null)}
-                            className="relative text-right w-full focus:outline-none group"
-                        >
-                            {/* Le texte du bouton */}
-                            <span
-                                className={`block text-4xl font-black tracking-tighter uppercase transition-all duration-150 ease-out origin-right italic
-                  ${isHovered
-                                        ? 'text-white scale-105 translate-x-[-16px] drop-shadow-[0_0_12px_rgba(34,211,238,0.8)]'
-                                        : 'text-cyan-200/40'
-                                    }`}
-                                style={{
-                                    // Un léger effet penché supplémentaire typique des menus de course
-                                    transform: isHovered ? 'skewX(-10deg) scale(1.05)' : 'skewX(-10deg)',
-                                }}
+                        <li key={item.id}>
+                            <button
+                                onClick={() => setActiveMenu(item.id)}
+                                onMouseEnter={() => setSelected(index)}
+                                onFocus={() => setSelected(index)}
+                                className="relative w-full py-1 pr-12 text-right focus:outline-none"
                             >
-                                {item.label}
-                            </span>
-
-                            {/* Petite barre de sélection "Néon" qui s'allume à gauche du texte quand on survole */}
-                            <div
-                                className={`absolute right-0 top-1/2 -translate-y-1/2 h-1 bg-cyan-400 shadow-[0_0_15px_#22d3ee] transition-all duration-150 ease-out rounded-full
-                  ${isHovered ? 'w-8 opacity-100' : 'w-0 opacity-0'}`}
-                            />
-                        </button>
+                                <span
+                                    className={`block origin-right whitespace-nowrap text-3xl font-black uppercase italic tracking-tighter transition-all duration-150 ease-out sm:text-5xl ${isSelected
+                                        ? 'text-white drop-shadow-[0_0_12px_rgba(34,211,238,0.8)]'
+                                        : 'text-cyan-100/50'
+                                        }`}
+                                    style={{ transform: isSelected ? 'skewX(-10deg) scale(1.05)' : 'skewX(-10deg)' }}
+                                >
+                                    {item.label}
+                                </span>
+                                {/* Barre néon de sélection */}
+                                <span
+                                    className={`absolute right-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-cyan-400 shadow-[0_0_15px_#22d3ee] transition-all duration-150 ${isSelected ? 'w-8 opacity-100' : 'w-0 opacity-0'}`}
+                                />
+                            </button>
+                        </li>
                     );
                 })}
-            </div>
+            </ul>
 
-            {/* Description dynamique en bas du menu (Style NFSU) */}
-            <div className="mt-8 text-xs font-mono text-neutral-500 text-right max-w-xs h-8 transition-all duration-200">
-                {hoveredIndex === 0 && "Accéder à la liste de mes projets web, de mes applications et de mes codes sources."}
-                {hoveredIndex === 1 && "Explorer mon arbre de compétences, mes technos favorites et mes outils de dev."}
-                {hoveredIndex === 2 && "Consulter mes statistiques de parcours, mes diplômes et mes expériences pro."}
-                {hoveredIndex === 3 && "Rejoindre le salon multijoueur pour me contacter ou télécharger mon CV."}
-                {hoveredIndex === null && "Utiliser la souris pour naviguer dans le garage..."}
-            </div>
-
-        </div>
+            {/* Description de l'élément sélectionné (toujours visible) */}
+            <p className="mt-6 min-h-[2.5rem] max-w-xs border-r-2 border-cyan-400 pr-3 text-right text-sm text-cyan-50/90">
+                {MENU_ITEMS[selected].description}
+            </p>
+        </nav>
     );
 }

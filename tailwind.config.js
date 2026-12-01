@@ -6,11 +6,7 @@ module.exports = {
         './src/app/**/*.{js,ts,jsx,tsx,mdx}',
     ],
     theme: {
-        extend: {
-            fontFamily: {
-                nfs: ["var(--font-nfs)", "sans-serif"],
-            },
-        },
+        extend: {},
     },
     plugins: [],
 }
