@@ -30,7 +30,7 @@ export const portfolioData = {
 
   education: [
     {
-      institution: "IPSSI Marne-la-Vallée",
+      institution: "IPSSI Val d’Europe",
       field: "BTS SIO — option SLAM (Solutions Logicielles et Applications Métier)",
       period: "2025 - 2027 · 2e année",
       description: "Développement d'applications web et logicielles, bases de données, gestion de projet.",
