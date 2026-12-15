@@ -45,8 +45,7 @@ export default function GaragePortfolio() {
                 poster="/video/fond_tunnel_2.webp?v=20261215"
                 className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
             >
-                <source src="/video/fond_tunnel_2.mp4?v=20261215" type="video/mp4" />
-                <source src="/video/fond_tunnel_2.webm?v=20261215" type="video/webm" />
+                <source src="/video/fond_tunnel.mp4?v=20261215" type="video/mp4" />
             </video>
 
             {/* Teinte bleutée globale ; plus sombre à droite quand on lit du contenu */}
