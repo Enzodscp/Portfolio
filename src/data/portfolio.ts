@@ -1,4 +1,3 @@
-// Données du portfolio — toutes les infos affichées sont centralisées ici.
 
 export const portfolioData = {
   profile: {
@@ -7,10 +6,9 @@ export const portfolioData = {
     email: "Enzocolombetdescorps@proton.me",
     github: "https://github.com/Enzodscp",
     linkedin: "https://www.linkedin.com/in/enzo-colombet-49637a3b3",
-    location: "", // optionnel
+    location: "",
   },
 
-  // Projets personnels (hors entreprise)
   personalProjects: [
     {
       name: "RL Pokémon Champions",
@@ -52,7 +50,6 @@ export const portfolioData = {
     },
   ],
 
-  // Tableau de synthèse
   skills: [
     {
       name: "Intégration d'une maquette",
@@ -93,7 +90,6 @@ export const portfolioData = {
     },
   ],
 
-  // Réalisations chez SOREA
   projects: [
     {
       name: "Espace digital interactif",
@@ -129,7 +125,6 @@ export const portfolioData = {
     },
   ],
 
-  // Veille technologique
   veilles: [
     {
       title: "L'intelligence artificielle dans le jeu vidéo",
@@ -169,7 +164,6 @@ export const portfolioData = {
   },
 };
 
-// Export CSV du tableau de synthèse (Excel)
 export const generateSkillsCSV = () => {
   const headers = ["Compétence", "Catégorie", "Description", "Technologies", "Mise en œuvre"];
   const rows = portfolioData.skills.map((skill) => [
