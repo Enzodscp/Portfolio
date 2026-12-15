@@ -43,7 +43,7 @@ export default function GaragePortfolio() {
                 playsInline
                 className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
             >
-                <source src="/video/NFS_showroom.mp4" type="video/mp4" />
+                <source src="/video/fond_tunnel_2.webm" type="video/webm" />
             </video>
 
             {/* Teinte bleutée globale ; plus sombre à droite quand on lit du contenu */}
