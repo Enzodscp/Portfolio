@@ -141,11 +141,18 @@ export const portfolioData = {
         "Le modèle le plus probable à court terme est hybride : l'IA classique garde la main sur le gameplay, l'IA générative intervient sur des zones précises comme les dialogues secondaires.",
     },
     {
-      title: "Veille n°2",
-      status: "En cours",
-      problematique: "",
-      axes: [] as string[],
-      conclusion: "",
+      title: "L'anti-triche au niveau du noyau",
+      status: "Terminée",
+      problematique:
+        "Jusqu'où un jeu vidéo peut-il descendre dans notre ordinateur pour lutter contre la triche, et ce modèle a-t-il encore un avenir ?",
+      axes: [
+        "Pourquoi l'anti-triche est descendu dans le noyau : la course aux armements avec les triches, Riot Vanguard, Easy Anti-Cheat, BattlEye et Javelin",
+        "Les risques : stabilité (panne CrowdStrike de 2024), failles exploitées (pilote mhyprot2 de Genshin Impact), vie privée et exclusion de Linux et du Steam Deck",
+        "Ce qui change : la Windows Resiliency Initiative, la preuve d'intégrité par Secure Boot, TPM et attestation, et Vanguard On-Demand",
+        "Le lien avec le développement : ne jamais faire confiance au client (vérification côté serveur) et le RGPD (minimisation, protection dès la conception, transparence)",
+      ],
+      conclusion:
+        "La tendance va de la surveillance permanente depuis le noyau vers la preuve que la machine est saine. La surveillance recule, mais elle est remplacée par des exigences matérielles plus strictes, qui décident aussi quels ordinateurs ont le droit de jouer.",
     },
   ],
 
