@@ -1,70 +1,34 @@
 "use client";
 
-import { portfolioData, generateSkillsCSV } from '@/data/portfolio';
+import { portfolioData } from '@/data/portfolio';
 import { useState } from 'react';
 import { SectionHeader, Accordion, ActionButton, Label, Tags } from './ui';
 
+// Tableau de synthèse officiel (PDF statique dans public/synthese).
+// Pour le mettre à jour : remplacer le fichier, même nom.
+const SYNTHESE_PATH = '/synthese/Tableau_de_synthese_BTS_SIO_2026.pdf';
+
 export default function SkillsComponent() {
     const [expandedSkill, setExpandedSkill] = useState<number | null>(0);
-
-    const downloadSkillsAsCSV = () => {
-        // BOM UTF-8 pour qu'Excel affiche correctement les accents
-        const blob = new Blob(['﻿' + generateSkillsCSV()], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'Tableau_Synthese_Competences.csv';
-        link.click();
-        URL.revokeObjectURL(url);
-    };
-
-    const openSkillsViewer = () => {
-        const newWindow = window.open('', '_blank');
-        if (!newWindow) return;
-        newWindow.document.write(`<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Tableau de Synthèse - Compétences</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 20px; background: #0f172a; color: #e0f2fe; }
-        h1 { color: #06b6d4; }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { padding: 12px; text-align: left; border: 1px solid #164e63; }
-        th { background: #0c4a6e; color: #06b6d4; }
-        tr:nth-child(even) { background: #082f49; }
-        button { padding: 10px 20px; background: #06b6d4; color: #000; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
-        @media print { button { display: none; } }
-    </style>
-</head>
-<body>
-    <h1>Tableau de Synthèse - Compétences Majeures</h1>
-    <button onclick="window.print()">Imprimer</button>
-    <table>
-        <thead><tr><th>Compétence</th><th>Catégorie</th><th>Description</th><th>Technologies</th><th>Mise en œuvre</th></tr></thead>
-        <tbody>
-            ${portfolioData.skills.map(skill => `
-            <tr>
-                <td><strong>${skill.name}</strong></td>
-                <td>${skill.category}</td>
-                <td>${skill.description}</td>
-                <td>${skill.technologies.join(', ')}</td>
-                <td>${skill.impact}</td>
-            </tr>`).join('')}
-        </tbody>
-    </table>
-</body>
-</html>`);
-        newWindow.document.close();
-    };
 
     return (
         <div>
             <SectionHeader title="Compétences" subtitle="Tableau de synthèse des compétences majeures." />
 
             <div className="mb-5 flex flex-wrap gap-3">
-                <ActionButton onClick={openSkillsViewer}>Ouvrir le tableau</ActionButton>
-                <ActionButton onClick={downloadSkillsAsCSV}>Télécharger (CSV)</ActionButton>
+                <ActionButton href={SYNTHESE_PATH}>Ouvrir le tableau</ActionButton>
+                <a
+                    href={SYNTHESE_PATH}
+                    download="Tableau_de_synthese_BTS_SIO_2026_Enzo_Colombet_Descorps.pdf"
+                    className="inline-flex items-center gap-2 rounded border border-cyan-400/50 bg-cyan-900/50 px-4 py-2 text-sm font-bold uppercase tracking-wide text-cyan-100 transition-all hover:border-cyan-300 hover:bg-cyan-700/60 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+                >
+                    Télécharger (PDF)
+                </a>
+            </div>
+
+            {/* Aperçu intégré (masqué sur petit écran, où le PDF s'ouvre mal en iframe) */}
+            <div className="mb-5 hidden overflow-hidden rounded-md border border-cyan-500/25 sm:block">
+                <iframe src={`${SYNTHESE_PATH}#view=FitH`} title="Tableau de synthèse BTS SIO 2026" className="h-[520px] w-full bg-white" />
             </div>
 
             <div className="space-y-2">
