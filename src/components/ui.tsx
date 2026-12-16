@@ -108,7 +108,7 @@ export function Accordion({
                     <h3 className="text-base font-bold text-white">{title}</h3>
                     {subtitle && <p className="mt-0.5 text-sm text-cyan-200/80">{subtitle}</p>}
                 </div>
-                <span className={`mt-1 text-cyan-400 transition-transform ${open ? 'rotate-90' : ''}`} aria-hidden>▶</span>
+                <span className={`mt-1 transition-transform ${open ? 'rotate-90' : ''}`} aria-hidden>▶</span>
             </button>
             {open && <div className="space-y-4 border-t border-cyan-500/20 px-4 pb-4 pt-3">{children}</div>}
         </div>
